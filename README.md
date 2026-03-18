@@ -24,10 +24,10 @@ GranolaMCP provides complete access to Granola.ai meeting data through multiple 
 
 ## Data Source
 
-**GranolaMCP operates entirely on local cache files** - it reads meeting data directly from Granola's local cache file (`cache-v3.json`) without making any API calls to Granola's servers. This approach provides:
+**GranolaMCP operates entirely on local cache files** - it reads meeting data directly from Granola's local cache file (`cache-v3.json` OR `cache-v6.json`) without making any API calls to Granola's servers. This approach provides:
 
 - **🔌 No Network Dependency** - Works completely offline
-- **⚡ Fast Access** - Direct file system access with no API rate limits  
+- **⚡ Fast Access** - Direct file system access with no API rate limits
 - **🔒 Privacy Focused** - Your meeting data never leaves your machine
 - **🛡️ No Authentication** - No need to manage API keys or tokens
 
@@ -90,7 +90,7 @@ cp .env.example .env
 Edit `.env` to set your Granola cache file path:
 
 ```env
-GRANOLA_CACHE_PATH=/Users/pedram/Library/Application Support/Granola/cache-v3.json
+GRANOLA_CACHE_PATH=/Users/[username]/Library/Application Support/Granola/cache-v6.json
 ```
 
 ### 2. Basic Usage
@@ -297,16 +297,16 @@ Add to your `~/Library/Application Support/Claude/claude_desktop_config.json`:
 ```json
 {
   "mcpServers": {
-    "granola-mcp": {
-      "command": "python",
-      "args": ["-m", "granola_mcp.mcp"],
-      "env": {
-        "GRANOLA_CACHE_PATH": "/Users/[username]/Library/Application Support/Granola/cache-v3.json"
-      }
-    }
+  "granola-mcp": {
+    "command": "python3",
+    "args": ["-m", "granola_mcp.mcp", "--cache-path", "/Users/[username]/Library/Application Support/Granola/cache-v6.json"]
+  }
   }
 }
 ```
+
+**Note:** Use `cache-v6.json` if that is the file present in your Granola application support directory. Older installations may use
+  `cache-v3.json`
 
 ### Available MCP Tools
 
@@ -334,7 +334,7 @@ The server provides 10 comprehensive tools:
   }
 }
 
-// List recent meetings (last 3 days by default)  
+// List recent meetings (last 3 days by default)
 {
   "name": "list_meetings",
   "arguments": {
@@ -344,7 +344,7 @@ The server provides 10 comprehensive tools:
 
 // List meetings from last week
 {
-  "name": "list_meetings", 
+  "name": "list_meetings",
   "arguments": {
     "from_date": "7d",
     "limit": 5
